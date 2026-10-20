@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -22,6 +23,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material3.Card
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.autofill.createFromAutofillValue
 
 
 class MainActivity : ComponentActivity() {
@@ -101,19 +105,21 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun StudyCard(study: Study) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
-    ) {
+    Card {
         Column(
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
+
         ) {
-            InfoRow(
-                label = "進捗",
-                value = "${study.progress}%"
+            ProgressRow(
+                label = "実績",
+                progress = study.progress
             )
-            InfoRow(
-                label = "計画進捗",
-                value = "${study.plannedProgress}%"
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            ProgressRow(
+                label = "計画",
+                progress = study.plannedProgress
             )
 
             InfoRow(
@@ -152,5 +158,30 @@ fun InfoRow(label: String, value: String) {
 
         Text(text = value)
 
+    }
+}
+
+@Composable
+fun ProgressRow(
+    label: String,
+    progress: Int
+) {
+    Column {
+        Row(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = label)
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            Text(text = "$progress%")
+        }
+
+        Spacer(Modifier.height(4.dp))
+
+        LinearProgressIndicator(
+            progress = { progress / 100f },
+            modifier = Modifier.fillMaxWidth().height(8.dp)
+        )
     }
 }
