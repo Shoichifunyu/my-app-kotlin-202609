@@ -24,8 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.autofill.createFromAutofillValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.Button
 
 
 class MainActivity : ComponentActivity() {
@@ -48,13 +51,11 @@ class MainActivity : ComponentActivity() {
 data class Study(
     val title: String,
     val progress: Int,
-    val studyHours: Int,
     val questionCount: Int,
+    val studyHours: Int,
     val targetDate: String,
     val plannedProgress: Int
 )
-
-
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
@@ -105,14 +106,33 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun StudyCard(study: Study) {
+    var studyHours by remember {
+        mutableIntStateOf(study.studyHours)
+    }
+    var progress by remember {
+        mutableIntStateOf(study.progress)
+    }
     Card {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
-
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
         ) {
             ProgressRow(
-                label = "実績",
-                progress = study.progress
+                label = "進捗(%)",
+                progress = progress
+            )
+
+            ActionButton(
+                text = "-1",
+                enabled = progress < 100,
+                onClick = { progress-- }
+            )
+
+            ActionButton(
+                text = "+1",
+                enabled = progress < 100,
+                onClick = { progress++ }
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -124,8 +144,15 @@ fun StudyCard(study: Study) {
 
             InfoRow(
                 label = "学習時間",
-                value = "${study.studyHours}時間"
+                value = "${studyHours}時間"
             )
+
+            ActionButton(
+                text = "+1",
+                enabled = true,
+                onClick = { studyHours++ }
+            )
+
             InfoRow(
                 label = "問題数",
                 value = "${study.questionCount}問"
@@ -181,7 +208,23 @@ fun ProgressRow(
 
         LinearProgressIndicator(
             progress = { progress / 100f },
-            modifier = Modifier.fillMaxWidth().height(8.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
         )
+    }
+}
+
+@Composable
+fun ActionButton(
+    text: String,
+    enabled: Boolean = true,
+    onClick: () -> Unit
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled
+    ) {
+        Text(text)
     }
 }
