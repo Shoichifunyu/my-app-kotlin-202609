@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
 }
 
 data class Study(
+    val id: Int,
     val title: String,
     val progress: Int,
     val questionCount: Int,
@@ -61,6 +62,7 @@ data class Study(
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     val studies = listOf(
         Study(
+            id = 1,
             title = "AWS SAA",
             progress = 65,
             studyHours = 32,
@@ -69,6 +71,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             plannedProgress = 10
         ),
         Study(
+            id = 2,
             title = "AWS DEA",
             progress = 65,
             studyHours = 32,
@@ -78,6 +81,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
         ),
         Study(
+            id = 3,
             title = "応用情報技術者",
             progress = 65,
             studyHours = 32,
@@ -125,7 +129,7 @@ fun StudyCard(study: Study) {
 
             ActionButton(
                 text = "-1",
-                enabled = progress < 100,
+                enabled = progress > 0,
                 onClick = { progress-- }
             )
 
