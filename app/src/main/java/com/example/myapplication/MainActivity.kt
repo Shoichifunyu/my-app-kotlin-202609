@@ -29,6 +29,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.material3.Button
+import androidx.compose.runtime.mutableStateOf
 
 
 class MainActivity : ComponentActivity() {
@@ -60,41 +61,44 @@ data class Study(
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    val studies = listOf(
-        Study(
-            id = 1,
-            title = "AWS SAA",
-            progress = 65,
-            studyHours = 32,
-            questionCount = 420,
-            targetDate = "2026/9/30",
-            plannedProgress = 10
-        ),
-        Study(
-            id = 2,
-            title = "AWS DEA",
-            progress = 65,
-            studyHours = 32,
-            questionCount = 420,
-            targetDate = "2026/9/30",
-            plannedProgress = 10
+    var studies by remember {
+        mutableStateOf(
+            listOf(
+                Study(
+                    id = 1,
+                    title = "AWS SAA",
+                    progress = 65,
+                    studyHours = 32,
+                    questionCount = 420,
+                    targetDate = "2026/9/30",
+                    plannedProgress = 10
+                ),
+                Study(
+                    id = 2,
+                    title = "AWS DEA",
+                    progress = 65,
+                    studyHours = 32,
+                    questionCount = 420,
+                    targetDate = "2026/9/30",
+                    plannedProgress = 10
 
-        ),
-        Study(
-            id = 3,
-            title = "応用情報技術者",
-            progress = 65,
-            studyHours = 32,
-            questionCount = 420,
-            targetDate = "2026/9/30",
-            plannedProgress = 10
+                ),
+                Study(
+                    id = 3,
+                    title = "応用情報技術者",
+                    progress = 65,
+                    studyHours = 32,
+                    questionCount = 420,
+                    targetDate = "2026/9/30",
+                    plannedProgress = 10
+                )
+            )
         )
-    )
-
-    LazyColumn(
+    }
+    LazyColumn (
         modifier = modifier.padding(16.dp)
     ) {
-        item{
+        item {
             Text(
                 text = "Study Dashboard",
                 fontSize = 28.sp,
