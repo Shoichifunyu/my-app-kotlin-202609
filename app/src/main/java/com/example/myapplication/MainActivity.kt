@@ -107,19 +107,29 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         }
 
         items(studies) { study ->
-            StudyCard(study)
+            StudyCard(
+                study = study,
+                onAddClick = {
+                    studies = studies.map { item ->
+                        if (item.id == study.id) {
+                            item.copy(
+                                studyHours = item.studyHours + 1
+                            )
+                        } else {
+                            item
+                        }
+                    }
+                }
+            )
         }
     }
 }
 
 @Composable
-fun StudyCard(study: Study) {
-    var studyHours by remember {
-        mutableIntStateOf(study.studyHours)
-    }
-    var progress by remember {
-        mutableIntStateOf(study.progress)
-    }
+fun StudyCard(
+    study: Study,
+    onAddClick: () -> Unit
+) {
     Card {
         Column(
             modifier = Modifier
@@ -128,19 +138,19 @@ fun StudyCard(study: Study) {
         ) {
             ProgressRow(
                 label = "進捗(%)",
-                progress = progress
+                progress = study.progress
             )
 
             ActionButton(
                 text = "-1",
-                enabled = progress > 0,
-                onClick = { progress-- }
+                enabled = study.progress > 0,
+                onClick = { onAddClick() }
             )
 
             ActionButton(
                 text = "+1",
-                enabled = progress < 100,
-                onClick = { progress++ }
+                enabled = study.progress < 100,
+                onClick = { onAddClick() }
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -152,13 +162,13 @@ fun StudyCard(study: Study) {
 
             InfoRow(
                 label = "学習時間",
-                value = "${studyHours}時間"
+                value = "${study.studyHours}時間"
             )
 
             ActionButton(
                 text = "+1",
                 enabled = true,
-                onClick = { studyHours++ }
+                onClick = { onAddClick() }
             )
 
             InfoRow(
