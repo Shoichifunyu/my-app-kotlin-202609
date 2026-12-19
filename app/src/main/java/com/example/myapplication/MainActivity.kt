@@ -95,6 +95,19 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             )
         )
     }
+
+    fun addStudyHours(id: Int) {
+        studies = studies.map { study ->
+            if (study.id == id) {
+                study.copy(
+                    studyHours = study.studyHours + 1
+                )
+            } else {
+                study
+            }
+        }
+    }
+
     LazyColumn (
         modifier = modifier.padding(16.dp)
     ) {
@@ -110,15 +123,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             StudyCard(
                 study = study,
                 onAddClick = {
-                    studies = studies.map { item ->
-                        if (item.id == study.id) {
-                            item.copy(
-                                studyHours = item.studyHours + 1
-                            )
-                        } else {
-                            item
-                        }
-                    }
+                    addStudyHours(study.id)
                 }
             )
         }
@@ -246,3 +251,4 @@ fun ActionButton(
         Text(text)
     }
 }
+
